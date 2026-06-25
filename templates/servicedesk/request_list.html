@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block title %}My requests · Campus Service Desk{% endblock %}
+{% block content %}
+<div class="toolbar">
+  <div class="page-head" style="margin:0">
+    <h1>My requests</h1>
+    <p>Every fault you've reported and where it stands.</p>
+  </div>
+  <a href="{% url 'submit_request' %}" class="btn btn--primary">New request</a>
+</div>
+
+{% if requests %}
+<div class="card" style="padding:0; overflow:hidden">
+  <table class="table">
+    <thead>
+      <tr><th>#</th><th>Title</th><th>Category</th><th>Location</th><th>Status</th><th>Submitted</th></tr>
+    </thead>
+    <tbody>
+      {% for r in requests %}
+      <tr onclick="window.location='{% url 'request_detail' r.pk %}'">
+        <td class="muted">{{ r.pk }}</td>
+        <td><a href="{% url 'request_detail' r.pk %}">{{ r.title }}</a></td>
+        <td>{{ r.category.name }}</td>
+        <td>{{ r.location }}</td>
+        <td><span class="pill pill--{{ r.status }}">{{ r.get_status_display }}</span></td>
+        <td class="muted">{{ r.created_at|date:"d M Y" }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<div class="card empty">
+  <h3>No requests yet</h3>
+  <p>When something needs fixing, report it here and follow it to completion.</p>
+  <a href="{% url 'submit_request' %}" class="btn btn--primary">Report your first fault</a>
+</div>
+{% endif %}
+{% endblock %}

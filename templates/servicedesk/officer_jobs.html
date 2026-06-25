@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}My jobs · Campus Service Desk{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>My jobs</h1>
+  <p>Requests assigned to you. Open one to update its progress.</p>
+</div>
+
+{% if jobs %}
+<div class="card" style="padding:0; overflow:hidden">
+  <table class="table">
+    <thead><tr><th>#</th><th>Title</th><th>Category</th><th>Location</th><th>Priority</th><th>Status</th></tr></thead>
+    <tbody>
+      {% for r in jobs %}
+      <tr onclick="window.location='{% url 'officer_job' r.pk %}'">
+        <td class="muted">{{ r.pk }}</td>
+        <td><a href="{% url 'officer_job' r.pk %}">{{ r.title }}</a></td>
+        <td>{{ r.category.name }}</td>
+        <td>{{ r.location }}</td>
+        <td>{{ r.get_priority_display }}</td>
+        <td><span class="pill pill--{{ r.status }}">{{ r.get_status_display }}</span></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<div class="card empty"><h3>No jobs yet</h3><p>When an administrator assigns you a request, it'll appear here.</p></div>
+{% endif %}
+{% endblock %}

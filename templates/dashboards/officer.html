@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Officer dashboard · Campus Service Desk{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>Hello, {{ user.get_full_name|default:user.username }}</h1>
+  <p>Your assigned jobs and their current state.</p>
+</div>
+<div class="grid grid--stats">
+  <div class="card stat"><span class="stat__num">{{ assigned }}</span><span class="stat__label">Assigned to me</span><span class="stat__accent"></span></div>
+  <div class="card stat"><span class="stat__num">{{ in_progress }}</span><span class="stat__label">In progress</span><span class="stat__accent"></span></div>
+  <div class="card stat"><span class="stat__num">{{ completed }}</span><span class="stat__label">Completed by me</span><span class="stat__accent"></span></div>
+</div>
+
+<div class="actions">
+  <a href="{% url 'officer_jobs' %}" class="btn btn--primary">View my jobs</a>
+</div>
+{% endblock %}

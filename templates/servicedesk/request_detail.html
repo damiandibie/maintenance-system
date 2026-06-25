@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block title %}Request #{{ sr.pk }} · Campus Service Desk{% endblock %}
+{% block content %}
+<div class="toolbar">
+  <div class="page-head" style="margin:0">
+    <h1>Request #{{ sr.pk }}</h1>
+    <p>{{ sr.title }}</p>
+  </div>
+  <span class="pill pill--{{ sr.status }}">{{ sr.get_status_display }}</span>
+</div>
+
+<div class="detail-grid">
+  <div class="card">
+    <h3>Details</h3>
+    <dl class="kv">
+      <dt>Category</dt><dd>{{ sr.category.name }}</dd>
+      <dt>Location</dt><dd>{{ sr.location }}</dd>
+      <dt>Priority</dt><dd>{{ sr.get_priority_display }}</dd>
+      <dt>Reported by</dt><dd>{{ sr.submitted_by.get_full_name|default:sr.submitted_by.username }}</dd>
+      <dt>Submitted</dt><dd>{{ sr.created_at|date:"d M Y, H:i" }}</dd>
+    </dl>
+    <h3 style="margin-top:20px">Description</h3>
+    <p style="color:var(--text)">{{ sr.description }}</p>
+  </div>
+
+  <div class="card">
+    <h3>Status history</h3>
+    <ol class="timeline">
+      {% for h in history %}
+      <li>
+        <span class="timeline__dot pill--{{ h.new_status }}"></span>
+        <div>
+          <div class="timeline__head">
+            <span class="pill pill--{{ h.new_status }}">{{ h.get_new_status_display }}</span>
+            <span class="muted">{{ h.created_at|date:"d M Y, H:i" }}</span>
+          </div>
+          {% if h.note %}<div class="muted">{{ h.note }}</div>{% endif %}
+          <div class="muted" style="font-size:.8rem">by {{ h.changed_by.get_full_name|default:h.changed_by.username }}</div>
+        </div>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</div>
+
+<div style="margin-top:20px"><a href="{% url 'my_requests' %}" class="btn btn--ghost">Back to my requests</a></div>
+{% endblock %}

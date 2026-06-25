@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}Register · Campus Service Desk{% endblock %}
+
+{% block body %}
+<div class="auth">
+  <div class="auth__card">
+    <h1>Create your account</h1>
+    <p class="auth__sub">Register as a student or staff member to report faults and track repairs.</p>
+
+    <div class="card">
+      <form class="form" method="post" style="max-width:none">
+        {% csrf_token %}
+        {% for field in form %}
+          <div class="field">
+            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+            {{ field }}
+            {% if field.help_text %}<div class="help">{{ field.help_text }}</div>{% endif %}
+            {% if field.errors %}<ul class="errorlist">{% for e in field.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+          </div>
+        {% endfor %}
+        <button type="submit" class="btn btn--primary btn--block">Create account</button>
+      </form>
+    </div>
+    <p class="auth__alt">Already registered? <a href="{% url 'login' %}">Log in</a></p>
+  </div>
+</div>
+{% endblock %}

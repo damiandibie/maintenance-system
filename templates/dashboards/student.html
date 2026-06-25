@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard · Campus Service Desk{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>Hello, {{ user.get_full_name|default:user.username }}</h1>
+  <p>Report a fault and follow its progress from submitted to completed.</p>
+</div>
+<div class="grid grid--stats">
+  <div class="card stat"><span class="stat__num">{{ total }}</span><span class="stat__label">My requests</span><span class="stat__accent"></span></div>
+  <div class="card stat"><span class="stat__num">{{ open_count }}</span><span class="stat__label">In progress</span><span class="stat__accent"></span></div>
+  <div class="card stat"><span class="stat__num">{{ completed }}</span><span class="stat__label">Completed</span><span class="stat__accent"></span></div>
+</div>
+
+<div class="actions">
+  <a href="{% url 'submit_request' %}" class="btn btn--primary">Report a fault</a>
+  <a href="{% url 'my_requests' %}" class="btn btn--ghost">View my requests</a>
+</div>
+
+{% if recent %}
+<h3 style="margin-top:32px">Recent requests</h3>
+<div class="card" style="padding:0; overflow:hidden">
+  <table class="table">
+    <thead><tr><th>#</th><th>Title</th><th>Status</th><th>Submitted</th></tr></thead>
+    <tbody>
+      {% for r in recent %}
+      <tr onclick="window.location='{% url 'request_detail' r.pk %}'">
+        <td class="muted">{{ r.pk }}</td>
+        <td><a href="{% url 'request_detail' r.pk %}">{{ r.title }}</a></td>
+        <td><span class="pill pill--{{ r.status }}">{{ r.get_status_display }}</span></td>
+        <td class="muted">{{ r.created_at|date:"d M Y" }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endif %}
+{% endblock %}

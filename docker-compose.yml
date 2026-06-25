@@ -1,0 +1,39 @@
+# Local development only. Isolated from the BTS project:
+#   * distinct project name (-p) keeps networks/volumes namespaced
+#   * web exposed on host port 8002 (BTS uses 8001)
+#   * named volume "ms_pgdata" is unique to this stack
+#
+# Bring up:   docker compose -p maintenance up --build
+# Tear down:  docker compose -p maintenance down        (keeps data)
+# Wipe data:  docker compose -p maintenance down -v     (drops the volume)
+
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: maintenance
+      POSTGRES_USER: msuser
+      POSTGRES_PASSWORD: mspassword
+    volumes:
+      - ms_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U msuser -d maintenance"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  web:
+    build: .
+    command: python manage.py runserver 0.0.0.0:8000
+    volumes:
+      - .:/app
+    ports:
+      - "8002:8000"
+    env_file:
+      - .env
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  ms_pgdata:

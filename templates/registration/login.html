@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block title %}Log in · Campus Service Desk{% endblock %}
+
+{% block body %}
+<div class="auth">
+  <div class="auth__card">
+    <h1>Welcome back</h1>
+    <p class="auth__sub">Log in to submit and track maintenance requests.</p>
+
+    {% if messages %}
+      <ul class="messages">
+        {% for message in messages %}<li class="msg msg--{{ message.tags }}">{{ message }}</li>{% endfor %}
+      </ul>
+    {% endif %}
+
+    <div class="card">
+      {% if form.errors %}
+        <ul class="messages"><li class="msg msg--error">Your username and password didn't match. Please try again.</li></ul>
+      {% endif %}
+      <form class="form" method="post" style="max-width:none">
+        {% csrf_token %}
+        <div class="field">
+          <label for="{{ form.username.id_for_label }}">Username</label>
+          {{ form.username }}
+        </div>
+        <div class="field">
+          <label for="{{ form.password.id_for_label }}">Password</label>
+          {{ form.password }}
+        </div>
+        <button type="submit" class="btn btn--primary btn--block">Log in</button>
+      </form>
+    </div>
+    <p class="auth__alt">No account yet? <a href="{% url 'register' %}">Create one</a></p>
+  </div>
+</div>
+{% endblock %}

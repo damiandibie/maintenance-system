@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block title %}Admin dashboard · Campus Service Desk{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>Operations overview</h1>
+  <p>Monitor every request, assign officers, and keep the queue moving.</p>
+</div>
+<div class="grid grid--stats">
+  <div class="card stat"><span class="stat__num">{{ total }}</span><span class="stat__label">Total requests</span><span class="stat__accent"></span></div>
+  <div class="card stat"><span class="stat__num">{{ unassigned }}</span><span class="stat__label">Unassigned</span><span class="stat__accent"></span></div>
+  <div class="card stat"><span class="stat__num">{{ in_progress }}</span><span class="stat__label">In progress</span><span class="stat__accent"></span></div>
+  <div class="card stat"><span class="stat__num">{{ completed }}</span><span class="stat__label">Completed</span><span class="stat__accent"></span></div>
+</div>
+
+<div class="actions">
+  <a href="{% url 'manage_requests' %}" class="btn btn--primary">Manage requests</a>
+</div>
+{% endblock %}
